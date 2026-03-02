@@ -1,0 +1,119 @@
+focus_tree = {
+    id = ITA_eagle_reborn_tree
+    country = {
+        factor = 0
+        modifier = {
+            add = 10
+            tag = ITA
+        }
+    }
+
+    default = no
+    continuous_focus_position = { x = 50 y = 1000 }
+
+    focus = {
+        id = ITA_senate_recalled
+        icon = GFX_goal_generic_political_reform
+        x = 6
+        y = 0
+        cost = 8
+
+        available = {
+            original_tag = ITA
+        }
+
+        completion_reward = {
+            add_political_power = 75
+            add_stability = 0.05
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+    }
+
+    focus = {
+        id = ITA_restore_republic
+        icon = GFX_goal_support_democracy
+        x = 4
+        y = 1
+        cost = 8
+        prerequisite = { focus = ITA_senate_recalled }
+
+        available = {
+            has_government = fascism
+        }
+
+        completion_reward = {
+            set_politics = {
+                ruling_party = democratic
+                elections_allowed = yes
+            }
+            add_ideas = ITA_republican_revival
+            add_stability = 0.08
+            add_political_power = 50
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+    }
+
+    focus = {
+        id = ITA_constitutional_compromise
+        icon = GFX_goal_generic_improve_relations
+        x = 6
+        y = 1
+        cost = 8
+        prerequisite = { focus = ITA_senate_recalled }
+
+        completion_reward = {
+            add_stability = 0.04
+            add_war_support = 0.04
+            add_political_power = 40
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+    }
+
+    focus = {
+        id = ITA_crush_dissent
+        icon = GFX_goal_generic_political_pressure
+        x = 8
+        y = 1
+        cost = 8
+        prerequisite = { focus = ITA_senate_recalled }
+
+        completion_reward = {
+            add_stability = -0.06
+            add_war_support = 0.10
+            add_political_power = 50
+            add_named_threat = { threat = 2 name = eagle_reborn_threat }
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+    }
+
+    focus = {
+        id = ITA_mediterranean_defense_pact
+        icon = GFX_goal_generic_alliance
+        x = 4
+        y = 2
+        cost = 10
+        prerequisite = { focus = ITA_restore_republic }
+
+        completion_reward = {
+            add_stability = 0.03
+            add_war_support = 0.05
+            add_political_power = 60
+        }
+
+        ai_will_do = {
+            factor = 1
+        }
+    }
+}
